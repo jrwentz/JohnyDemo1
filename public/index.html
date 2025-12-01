@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker & DevOps Learning Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Welcome to DevOps Learning!</h1>
+            <p class="subtitle">A hands-on project to learn Docker, GitHub, Terraform & CI/CD</p>
+        </header>
+
+        <main>
+            <section class="tech-grid">
+                <div class="tech-card docker">
+                    <h2>🐳 Docker</h2>
+                    <p>Containerize applications for consistent deployment across environments</p>
+                    <ul>
+                        <li>Package your app with all dependencies</li>
+                        <li>Run anywhere: local, cloud, or on-premises</li>
+                        <li>Isolated and reproducible environments</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card github">
+                    <h2>🐙 GitHub</h2>
+                    <p>Version control and collaboration platform for modern software development</p>
+                    <ul>
+                        <li>Track changes to your code over time</li>
+                        <li>Collaborate with teams effectively</li>
+                        <li>Automate workflows with Actions</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card terraform">
+                    <h2>🏗️ Terraform</h2>
+                    <p>Infrastructure as Code - Define and provision infrastructure using declarative configs</p>
+                    <ul>
+                        <li>Manage cloud resources as code</li>
+                        <li>Version control your infrastructure</li>
+                        <li>Automate deployments consistently</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card cicd">
+                    <h2>⚙️ CI/CD</h2>
+                    <p>Continuous Integration & Deployment - Automate testing, building, and deploying</p>
+                    <ul>
+                        <li>Automatically test every code change</li>
+                        <li>Build and deploy on every commit</li>
+                        <li>Faster, more reliable releases</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="demo-section">
+                <h2>🎯 This Demo Project</h2>
+                <p>This website demonstrates all four technologies working together:</p>
+                <ol>
+                    <li><strong>Static Website</strong> - HTML, CSS, JavaScript content you're viewing now</li>
+                    <li><strong>Docker</strong> - Packaged in a container using nginx web server</li>
+                    <li><strong>GitHub Actions</strong> - Automatically builds the Docker image on every push</li>
+                    <li><strong>Terraform</strong> - Infrastructure templates ready for cloud deployment</li>
+                </ol>
+            </section>
+
+            <section class="interactive">
+                <h2>🎨 Interactive Demo</h2>
+                <p>Click the button to see some JavaScript in action!</p>
+                <button id="demoButton">Click Me!</button>
+                <p id="demoText" class="demo-output"></p>
+                <p id="visitCounter" class="visit-counter"></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with ❤️ for learning Docker, GitHub, Terraform & CI/CD</p>
+            <p class="timestamp">Page loaded at: <span id="timestamp"></span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
