@@ -16,7 +16,7 @@ Before getting started, make sure you have the following installed:
 - [Docker Desktop](https://www.docker.com/products/docker-desktop)
 - [Git](https://git-scm.com/downloads)
 - [Terraform](https://developer.hashicorp.com/terraform/downloads) (optional, for cloud deployment)
-- [AWS CLI](https://aws.amazon.com/cli/) (optional, for AWS deployment)
+- [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) (optional, for GCP deployment)
 
 ## 🚀 Quick Start
 
@@ -76,7 +76,7 @@ JohnyDemo1/
 │   └── script.js           # JavaScript functionality
 ├── terraform/              # Infrastructure as Code
 │   ├── main.tf            # Main Terraform config
-│   ├── ecs-example.tf     # AWS ECS deployment example
+│   ├── cloud-run-example.tf  # Google Cloud Run deployment
 │   └── README.md          # Terraform documentation
 ├── .github/
 │   └── workflows/
@@ -143,17 +143,16 @@ docker run -d -p 8080:80 ghcr.io/jrwentz/johnydemo1:latest
 
 ## 🏗️ Terraform & Cloud Deployment
 
-The `terraform/` directory contains Infrastructure as Code examples for deploying to AWS.
+The `terraform/` directory contains Infrastructure as Code examples for deploying to Google Cloud.
 
 ### What's Included
 
 - **main.tf**: Basic configuration and variables
-- **ecs-example.tf**: Complete AWS ECS (Fargate) deployment
-  - VPC with networking
-  - Application Load Balancer
-  - ECS Cluster and Service
-  - Auto-scaling configuration
-  - CloudWatch logging
+- **cloud-run-example.tf**: Complete Google Cloud Run deployment
+  - Serverless container platform
+  - Automatic HTTPS endpoints
+  - Auto-scaling from 0 to 10 instances
+  - Public access configuration
 
 ### Quick Start with Terraform
 
@@ -162,6 +161,9 @@ cd terraform
 
 # Initialize Terraform
 terraform init
+
+# Set your Google Cloud project ID
+export TF_VAR_gcp_project_id="your-project-id"
 
 # Review what will be created
 terraform plan
@@ -173,7 +175,7 @@ terraform apply
 terraform destroy
 ```
 
-⚠️ **Note**: Running Terraform will create real AWS resources that incur costs. Make sure to destroy them when done!
+✅ **Cost-Friendly**: Google Cloud Run has a generous free tier. This demo will likely stay within free limits!
 
 See [terraform/README.md](terraform/README.md) for detailed instructions.
 
@@ -253,7 +255,8 @@ docker images
 
 ### Terraform
 - [Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
-- [AWS Provider Docs](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
+- [Google Cloud Provider Docs](https://registry.terraform.io/providers/hashicorp/google/latest/docs)
+- [Cloud Run Documentation](https://cloud.google.com/run/docs)
 
 ### General DevOps
 - [12 Factor App Methodology](https://12factor.net/)
