@@ -19,7 +19,7 @@ variable "app_name" {
 variable "container_image" {
   description = "Docker container image to deploy"
   type        = string
-  default     = "ghcr.io/jrwentz/johnydemo1:latest"
+  default     = "johnydemo1:main-a618049"
 }
 
 variable "container_port" {

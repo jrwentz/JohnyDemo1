@@ -10,21 +10,42 @@
 
 # Enable required Google Cloud APIs
 resource "google_project_service" "cloud_run_api" {
-  service = "run.googleapis.com"
-
+  project            = var.gcp_project_id
+  service            = "run.googleapis.com"
   disable_on_destroy = false
 }
 
 resource "google_project_service" "artifact_registry_api" {
-  service = "artifactregistry.googleapis.com"
-
+  project            = var.gcp_project_id
+  service            = "artifactregistry.googleapis.com"
   disable_on_destroy = false
+}
+
+
+# resource "google_artifact_registry_repository" "remote_github_repo" {
+#     project = var.gcp_project_id
+#   location      = "us"
+#   repository_id = "github"
+#   description   = "example remote common repository with docker upstream"
+#   format        = "DOCKER"
+#   mode          = "REMOTE_REPOSITORY"
+#   remote_repository_config {
+#     common_repository {
+#       uri         = "https://ghcr.io"
+#     }
+#   }
+# }
+
+locals {
+  full_container_image = var.container_image
 }
 
 # Cloud Run Service
 resource "google_cloud_run_v2_service" "app" {
-  name     = var.app_name
-  location = var.gcp_region
+  name                = var.app_name
+  location            = var.gcp_region
+  project             = var.gcp_project_id
+  deletion_protection = false
 
   template {
     containers {
@@ -44,7 +65,7 @@ resource "google_cloud_run_v2_service" "app" {
     }
 
   }
-  
+
   scaling {
     max_instance_count = 1
     min_instance_count = 0
@@ -55,8 +76,9 @@ resource "google_cloud_run_v2_service" "app" {
 }
 
 # Allow public (unauthenticated) access
-resource "google_cloud_run_service_iam_member" "public_access" {
-  service  = google_cloud_run_v2_service.app.name
+resource "google_cloud_run_v2_service_iam_member" "public_access" {
+  project  = var.gcp_project_id
+  name     = google_cloud_run_v2_service.app.name
   location = google_cloud_run_v2_service.app.location
   role     = "roles/run.invoker"
   member   = "allUsers"
