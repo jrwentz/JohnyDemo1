@@ -22,22 +22,22 @@ resource "google_project_service" "artifact_registry_api" {
 }
 
 
-# resource "google_artifact_registry_repository" "remote_github_repo" {
-#     project = var.gcp_project_id
-#   location      = "us"
-#   repository_id = "github"
-#   description   = "example remote common repository with docker upstream"
-#   format        = "DOCKER"
-#   mode          = "REMOTE_REPOSITORY"
-#   remote_repository_config {
-#     common_repository {
-#       uri         = "https://ghcr.io"
-#     }
-#   }
-# }
+resource "google_artifact_registry_repository" "remote_github_repo" {
+  project       = var.gcp_project_id
+  location      = "us"
+  repository_id = "github"
+  description   = "example remote common repository with docker upstream"
+  format        = "DOCKER"
+  mode          = "REMOTE_REPOSITORY"
+  remote_repository_config {
+    common_repository {
+      uri = "https://ghcr.io"
+    }
+  }
+}
 
 locals {
-  full_container_image = var.container_image
+  full_container_image = "${google_artifact_registry_repository.remote_github_repo.registry_uri}/jrwentz/${var.container_image}"
 }
 
 # Cloud Run Service
@@ -49,7 +49,7 @@ resource "google_cloud_run_v2_service" "app" {
 
   template {
     containers {
-      image = var.container_image
+      image = local.full_container_image
 
       ports {
         container_port = var.container_port
